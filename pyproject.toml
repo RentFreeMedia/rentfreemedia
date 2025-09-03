@@ -1,0 +1,125 @@
+[tool.poetry]
+name = "rentfree"
+version = "0.1.0"
+description = "RentFree Media - Django CMS Platform"
+authors = ["RentFree Media <info@rentfreemedia.com>"]
+readme = "README.md"
+packages = [{include = "rentfree"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+setuptools = "^70.0.0"
+bleach = "3.3.1"
+beautifulsoup4 = ">=4.8,<4.10"
+python-dotenv = ">=0.19.2"
+Django = ">=3.2.12,<3.3"
+phonenumberslite = ">=8.12.30"
+django-allauth = ">=0.48.0"
+django-allauth-2fa = ">=0.8"
+django-anymail = ">=8.4"
+django-bootstrap5 = ">=21"
+django-phonenumber-field = {extras = ["phonenumberslite"], version = ">=5.2"}
+django-storages = ">=1.11.1"
+django-comments-dab = ">=2.7.1,<2.7.2"
+dj-stripe = ">=2.6.1"
+boto3 = ">=1.20.51"
+lxml = ">=4.7.1"
+psycopg2 = ">=2.9.3"
+django-betterforms = {git = "https://github.com/rentfreemedia/django-betterforms", rev = "changes"}
+django-post-office = {git = "https://github.com/rentfreemedia/django-post_office.git", rev = "changes"}
+wagtail-cache = {git = "https://github.com/rentfreemedia/wagtail-cache.git", rev = "changes"}
+videos-id = {git = "https://github.com/rentfreemedia/python-video-ids.git", rev = "changes"}
+django-summernote = {git = "https://github.com/rentfreemedia/django-summernote.git", rev = "changes"}
+django-drip-campaigns = {git = "https://github.com/rentfreemedia/django-drip-campaigns.git", rev = "changes"}
+wagtail-personalisation = {git = "https://github.com/rentfreemedia/wagtail-personalisation.git", rev = "changes"}
+django-dbtemplates = {git = "https://github.com/rentfreemedia/django-dbtemplates.git", rev = "changes"}
+markdown = {git = "https://github.com/rentfreemedia/markdown.git", rev = "changes"}
+pytube = ">=11.0.1"
+unidecode = ">=1.3.2"
+wagtail = ">=2.15,<2.16"
+wagtail-2fa = ">=1.5.0"
+wagtailmedia = ">=0.8.0"
+wagtail-markdown = ">=0.7.0"
+gunicorn = ">=20.1.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.1"
+pytest-django = "^4.5.2"
+
+[tool.poetry.group.docs.dependencies]
+jinja2 = "<3.1.0"
+mkdocs = "1.2.3"
+
+# Scripts will be run with 'poetry run test' and 'poetry run tests'
+# Note: Poetry scripts need to reference modules, but we can use shell commands instead
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+# DJANGO_SETTINGS_MODULE = "website.settings.test"  # Set as environment variable when needed
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+python_classes = ["*Tests", "Test*"]
+python_functions = ["test_*"]
+testpaths = ["tests"]
+pythonpath = [".", "rentfree"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=rentfree",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+    "--cov-fail-under=80",
+]
+filterwarnings = [
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning", 
+    "ignore::django.utils.deprecation.RemovedInDjango41Warning",
+    "ignore::PendingDeprecationWarning",
+]
+markers = [
+    "unit: marks tests as unit tests (deselect with '-m \"not unit\"')",
+    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+[tool.coverage.run]
+source = ["rentfree"]
+omit = [
+    "*/migrations/*",
+    "*/venv/*",
+    "*/env/*",
+    "*/tests/*",
+    "*/test_*",
+    "*/.tox/*",
+    "*/manage.py",
+    "*/settings/*",
+    "*/wsgi.py",
+    "*/__pycache__/*",
+    "*/node_modules/*",
+]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"

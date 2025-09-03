@@ -414,3 +414,14 @@ images/
 .django/
 
 sqlite3.db
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Claude Code settings
+.claude/
